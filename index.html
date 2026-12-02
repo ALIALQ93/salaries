@@ -2710,8 +2710,46 @@
             transition: background 0.15s ease;
         }
         
-        td:hover {
-            background: rgba(16, 185, 129, 0.04) !important;
+        tbody td:hover {
+            background: rgba(16, 185, 129, 0.06) !important;
+        }
+
+        #employeeTable tfoot td {
+            color: #0f172a !important;
+            font-weight: 800;
+            background-clip: padding-box;
+        }
+
+        #employeeTable tfoot tr.month-total-usd td {
+            background: #dbeafe !important;
+            color: #1e3a8a !important;
+        }
+
+        #employeeTable tfoot tr.month-total-iqd td {
+            background: #fef3c7 !important;
+            color: #78350f !important;
+        }
+
+        #employeeTable tfoot tr.month-total-grand td {
+            background: #d1fae5 !important;
+            color: #065f46 !important;
+        }
+
+        #employeeTable tfoot td.month-total-net {
+            color: #ffffff !important;
+            font-weight: 900;
+        }
+
+        #employeeTable tfoot tr.month-total-usd td.month-total-net {
+            background: #1d4ed8 !important;
+        }
+
+        #employeeTable tfoot tr.month-total-iqd td.month-total-net {
+            background: #b45309 !important;
+        }
+
+        #employeeTable tfoot tr.month-total-grand td.month-total-net {
+            background: #047857 !important;
         }
         
         /* الخلية المحددة - تبدو مثل Excel */
@@ -8457,13 +8495,13 @@
                         offset, pinnedIndex, isRTL, top: 0, isCheckboxRow: true
                     });
                 }
-                [tbody, tfoot].filter(Boolean).forEach(section => {
-                    section.querySelectorAll('tr').forEach((tr, rowIndex) => {
+                if (tbody) {
+                    tbody.querySelectorAll('tr').forEach((tr, rowIndex) => {
                         const td = tr.querySelectorAll('td')[colIndex];
                         if (!td || td.style.display === 'none') return;
                         applyPinCellStyles(td, { offset, pinnedIndex, isRTL, rowIndex, isHeader: false });
                     });
-                });
+                }
             });
         }
 
@@ -15818,23 +15856,23 @@
                 // السطر الأول: المجموع بالدولار (USD)
                 if (usdCount > 0) {
                     html += `
-                    <tr style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); font-weight: 700; border-top: 3px solid #3b82f6;">
-                        <td colspan="4" style="text-align: center; font-size: 14px; padding: 12px; color: #1e40af;">
+                    <tr class="month-total-usd">
+                        <td colspan="4" style="text-align: center; font-size: 14px; padding: 12px;">
                             💵 ${currentLang === 'ar' ? 'المجموع (عملة دفع USD)' : 'Total (Payment: USD)'} 
                             <span style="font-size: 11px; opacity: 0.8;">(${usdCount} ${currentLang === 'ar' ? 'موظف' : 'emp'})</span>
                         </td>
                         <td colspan="11"></td>
-                        <td style="color: #1e40af; font-size: 13px;">${formatCurrency(usdActual)}</td>
-                        <td style="color: #1e40af; font-size: 13px;">${formatCurrency(usdActual * 1420)}</td>
-                        <td style="color: #1e40af; font-size: 13px;">${formatCurrency(usdBonus)}</td>
-                        <td style="font-size: 10px; color: #1e3a8a;">USD</td>
-                        <td style="color: #1e40af; font-size: 13px;">${formatCurrency(usdPhoneBills)}</td>
-                        <td style="font-size: 10px; color: #1e3a8a;">USD</td>
-                        <td style="color: #1e40af; font-size: 13px;">${formatCurrency(usdDeductions)}</td>
-                        <td style="font-size: 10px; color: #1e3a8a;">USD</td>
-                        <td style="color: #1e40af; font-size: 13px;">${formatCurrency(usdAdvance)}</td>
-                        <td style="font-size: 10px; color: #1e3a8a;">USD</td>
-                        <td style="background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%); color: white; font-size: 16px; padding: 12px; text-align: center; font-weight: 800;">
+                        <td style="font-size: 13px;">${formatCurrency(usdActual)}</td>
+                        <td style="font-size: 13px;">${formatCurrency(usdActual * 1420)}</td>
+                        <td style="font-size: 13px;">${formatCurrency(usdBonus)}</td>
+                        <td style="font-size: 10px;">USD</td>
+                        <td style="font-size: 13px;">${formatCurrency(usdPhoneBills)}</td>
+                        <td style="font-size: 10px;">USD</td>
+                        <td style="font-size: 13px;">${formatCurrency(usdDeductions)}</td>
+                        <td style="font-size: 10px;">USD</td>
+                        <td style="font-size: 13px;">${formatCurrency(usdAdvance)}</td>
+                        <td style="font-size: 10px;">USD</td>
+                        <td class="month-total-net" style="font-size: 16px; padding: 12px; text-align: center;">
                             💵 ${formatCurrency(usdNet)} USD
                         </td>
                         <td></td>
@@ -15844,23 +15882,23 @@
                 // السطر الثاني: المجموع بالدينار (IQD)
                 if (iqdCount > 0) {
                     html += `
-                    <tr style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); font-weight: 700; border-bottom: 3px solid #f59e0b;">
-                        <td colspan="4" style="text-align: center; font-size: 14px; padding: 12px; color: #92400e;">
+                    <tr class="month-total-iqd">
+                        <td colspan="4" style="text-align: center; font-size: 14px; padding: 12px;">
                             💰 ${currentLang === 'ar' ? 'المجموع (عملة دفع IQD)' : 'Total (Payment: IQD)'} 
                             <span style="font-size: 11px; opacity: 0.8;">(${iqdCount} ${currentLang === 'ar' ? 'موظف' : 'emp'})</span>
                         </td>
                         <td colspan="11"></td>
-                        <td style="color: #92400e; font-size: 13px;">${formatCurrency(iqdActual / 1420)}</td>
-                        <td style="color: #92400e; font-size: 13px;">${formatCurrency(iqdActual)}</td>
-                        <td style="color: #92400e; font-size: 13px;">${formatCurrency(iqdBonus)}</td>
-                        <td style="font-size: 10px; color: #78350f;">IQD</td>
-                        <td style="color: #92400e; font-size: 13px;">${formatCurrency(iqdPhoneBills)}</td>
-                        <td style="font-size: 10px; color: #78350f;">IQD</td>
-                        <td style="color: #92400e; font-size: 13px;">${formatCurrency(iqdDeductions)}</td>
-                        <td style="font-size: 10px; color: #78350f;">IQD</td>
-                        <td style="color: #92400e; font-size: 13px;">${formatCurrency(iqdAdvance)}</td>
-                        <td style="font-size: 10px; color: #78350f;">IQD</td>
-                        <td style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color: white; font-size: 16px; padding: 12px; text-align: center; font-weight: 800;">
+                        <td style="font-size: 13px;">${formatCurrency(iqdActual / 1420)}</td>
+                        <td style="font-size: 13px;">${formatCurrency(iqdActual)}</td>
+                        <td style="font-size: 13px;">${formatCurrency(iqdBonus)}</td>
+                        <td style="font-size: 10px;">IQD</td>
+                        <td style="font-size: 13px;">${formatCurrency(iqdPhoneBills)}</td>
+                        <td style="font-size: 10px;">IQD</td>
+                        <td style="font-size: 13px;">${formatCurrency(iqdDeductions)}</td>
+                        <td style="font-size: 10px;">IQD</td>
+                        <td style="font-size: 13px;">${formatCurrency(iqdAdvance)}</td>
+                        <td style="font-size: 10px;">IQD</td>
+                        <td class="month-total-net" style="font-size: 16px; padding: 12px; text-align: center;">
                             💰 ${formatCurrency(iqdNet)} IQD
                         </td>
                         <td></td>
@@ -15872,13 +15910,13 @@
                     const grandTotalUSD = usdNet + (iqdNet / 1420);
                     const grandTotalIQD = (usdNet * 1420) + iqdNet;
                     html += `
-                    <tr style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); font-weight: 800; border-top: 2px solid #10b981; border-bottom: 3px solid #10b981;">
-                        <td colspan="4" style="text-align: center; font-size: 15px; padding: 15px; color: #065f46;">
+                    <tr class="month-total-grand">
+                        <td colspan="4" style="text-align: center; font-size: 15px; padding: 15px;">
                             🌐 ${currentLang === 'ar' ? 'الإجمالي العام' : 'Grand Total'} 
                             <span style="font-size: 11px; opacity: 0.8;">(${usdCount + iqdCount} ${currentLang === 'ar' ? 'موظف' : 'emp'})</span>
                         </td>
                         <td colspan="21"></td>
-                        <td style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; font-size: 14px; padding: 15px; text-align: center;">
+                        <td class="month-total-net" style="font-size: 14px; padding: 15px; text-align: center;">
                             <div style="font-size: 17px; font-weight: 900; margin-bottom: 3px;">💵 ${formatCurrency(grandTotalUSD)} USD</div>
                             <div style="font-size: 17px; font-weight: 900;">💰 ${formatCurrency(grandTotalIQD)} IQD</div>
                         </td>
@@ -22322,7 +22360,7 @@ function renderProjectView() {
                     const pinCell = pinCells[colIndex + 1]; // +1 لأن أول خلية للـ 📌
                     if (pinCell) pinCell.style.display = isHidden ? 'none' : '';
                 }
-                table.querySelectorAll('tbody tr, tfoot tr').forEach(row => {
+                table.querySelectorAll('tbody tr').forEach(row => {
                     const cell = row.cells[colIndex];
                     if (cell) cell.style.display = isHidden ? 'none' : '';
                 });
